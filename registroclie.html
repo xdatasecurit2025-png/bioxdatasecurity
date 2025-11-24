@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista Clientes | Doxeos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/suspencion.css" />
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBRzeeewMUmSx7YUEOy6UJR0C404UKXj50",
+      authDomain: "registrosisdox.firebaseapp.com",
+      projectId: "registrosisdox",
+      storageBucket: "registrosisdox.firebasestorage.app",
+      messagingSenderId: "483854805392",
+      appId: "1:483854805392:web:6e49ac721afe03fc956b15"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="page-title">
+      <i class="fas fa-sync-alt"></i>
+      <h2>Gestión de Clientes</h2>
+      <p>Actualiza el estado del sistema en tiempo real.</p>
+    </div>
+    
+    <div class="filter-bar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar por Nombre o Teléfono...">
+      </div>
+    </div>
+
+    <div class="btn-container">
+       <button type="button" class="btn-submit" onclick="window.location.href='registro.html'">
+        <i class="fas fa-plus"></i> Nuevo Cliente
+      </button>
+      <button type="button" class="btn-submit" onclick="window.location.href='index.html'">
+        <i class="fas fa-home"></i> Volver al Home
+      </button>
+    </div>
+
+    <div class="table-container">
+        <h3 class="form-section-title"><i class="fas fa-receipt"></i> Lista de Clientes Online</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Teléfono</th>
+            <th>Marca</th>
+            <th>Días</th>
+            <th>Expira</th>
+            <th>Plan</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body">
+          <!-- Datos de Firebase -->
+        </tbody>
+      </table>
+    </div>
+    <footer><p>© 2023 Sistema Doxeos.</p></footer>
+  </div>
+</body>
+<script src="js/registroclie.js"></script>
+</html>

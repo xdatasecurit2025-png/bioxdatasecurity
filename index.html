@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Doxeos | Sistema de Ventas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Firebase Compat Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBRzeeewMUmSx7YUEOy6UJR0C404UKXj50",
+      authDomain: "registrosisdox.firebaseapp.com",
+      projectId: "registrosisdox",
+      storageBucket: "registrosisdox.firebasestorage.app",
+      messagingSenderId: "483854805392",
+      appId: "1:483854805392:web:6e49ac721afe03fc956b15"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-circle">
+          <img src="img/logoXdata.jpg" alt="Logo" />
+        </div>
+      </div>
+      <h1>Sistema de Ventas Doxeos</h1>
+      <p class="subtitle"><i class="fas fa-shield-alt"></i> Xdata Security <i class="fas fa-shield-alt"></i></p>
+    </header>
+    
+    <!-- BARRA DE ESTADÍSTICAS (3 Cuadros Solicitados) -->
+    <div class="stats-bar">
+      <!-- 1. Total Clientes -->
+      <div class="stat-item">
+        <div class="stat-number" id="stat-total-clientes">0</div>
+        <div class="stat-label">Total Clientes</div>
+      </div>
+
+      <!-- 2. Por Expirar (3 días) -->
+      <div class="stat-itemm">
+        <div class="stat-numberr" id="stat-expiran" style="color: #FFC107;">0</div>
+        <div class="stat-labell">Expiran en 3 días</div>
+      </div>
+
+      <!-- 3. Total Vendedores -->
+      <div class="stat-item">
+        <div class="stat-number" id="stat-total-vendedores">0</div>
+        <div class="stat-label">Total Vendedores</div>
+      </div>
+    </div>
+
+    <h3 class="form-section-title">
+      <i class="fas fa-shield-alt"></i> Xdata Security <i class="fas fa-shield-alt"></i>
+    </h3>
+
+    <div class="dashboard-grid">
+      <div class="card" onclick="location.href='registro.html'">
+        <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h3 class="card-title">Registro de Ventas</h3>
+        <p class="card-desc">Registra nuevas ventas.</p>
+        <a href="registro.html" class="btn">Acceder <i class="fas fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="card card-suspended" onclick="location.href='registroclie.html'">
+        <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+        <h3 class="card-title">Gestión de Clientes</h3>
+        <p class="card-desc">Ver lista, editar y eliminar.</p>
+        <a href="registroclie.html" class="btn btn-suspended">Gestionar <i class="fas fa-arrow-right"></i></a>
+      </div>
+      
+      <div class="card" onclick="location.href='vendedor.html'">
+        <div class="card-icon"><i class="fas fa-users"></i></div>
+        <h3 class="card-title">Vendedores</h3>
+        <p class="card-desc">Administrar equipo.</p>
+        <a href="vendedor.html" class="btn">Acceder <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    
+    <footer>
+      <p>© 2023 Sistema Doxeos.</p>
+    </footer>
+  </div>
+</body>
+<script src="js/index.js"></script>
+</html>
